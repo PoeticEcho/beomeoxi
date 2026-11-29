@@ -10,6 +10,22 @@
   ],
   "items": [
     {
+      "id": "live-west-83tower-sunset",
+      "src": "assets/photos/43-live-west-83tower-sunset.jpg",
+      "alt": "노을빛으로 물든 하늘 아래 대구 도심 스카이라인과 왼쪽 끝의 83타워, 멀리 겹겹의 산 능선",
+      "label": "서쪽 창, 83타워 너머의 노을",
+      "desc": "해 질 무렵 서향 세대 창을 채운 황금빛. 도심 빌딩숲 사이로 83타워의 첨탑이 서고, 그 뒤로 겹겹의 산 능선이 놓입니다.",
+      "tags": [
+        "live",
+        "city",
+        "sunset"
+      ],
+      "credit": "직접 촬영",
+      "date": "2026-11-29",
+      "position": "50% 42%",
+      "source_note": "입주민이 직접 촬영한 서향 조망 사진입니다."
+    },
+    {
       "id": "live-south-high-view",
       "src": "assets/photos/41-live-south-high-view.jpg",
       "alt": "고층 세대 남향 창에서 내려다본 야시골 숲과 수성구 도심, 멀리 노을빛 받은 산 능선",
