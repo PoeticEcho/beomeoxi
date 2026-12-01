@@ -10,6 +10,35 @@
   ],
   "items": [
     {
+      "id": "live-xi-sign-winter",
+      "src": "assets/photos/44-live-xi-sign-winter.jpg",
+      "alt": "짙은 차콜 세로 루버 벽면에 하얀 Xi와 범어자이 사인, 위로 뻗은 겨울 나뭇가지와 양옆의 고층 주동",
+      "label": "겨울 하늘 아래 Xi 범어자이 문주",
+      "desc": "세로 루버가 늘어선 짙은 벽면에 하얀 사인이 얹혀 있습니다. 잎을 떨군 나뭇가지와 양옆으로 솟은 두 동이 12월의 첫인상을 만듭니다.",
+      "tags": [
+        "live"
+      ],
+      "credit": "입주민 직접 촬영",
+      "date": "2026-12-01",
+      "position": "50% 62%",
+      "source_note": "입주민이 2026년 12월 1일 직접 촬영한 문주 사진입니다."
+    },
+    {
+      "id": "live-courtyard-pine",
+      "src": "assets/photos/45-live-courtyard-pine-sculpture.jpg",
+      "alt": "101동 앞 화단에 선 소나무 두 그루와 주황·파랑·초록 조형물, 뒤로 고층 주동",
+      "label": "101동 앞, 사계절 초록과 색의 조형물",
+      "desc": "지주대를 세워 뿌리를 내리는 소나무 두 그루와 물감을 튀긴 듯한 조형물. 잎이 진 자리에도 마당의 초록과 색은 남아 있습니다.",
+      "tags": [
+        "live",
+        "garden"
+      ],
+      "credit": "입주민 직접 촬영",
+      "date": "2026-12-01",
+      "position": "50% 55%",
+      "source_note": "입주민이 2026년 12월 1일 직접 촬영한 단지 안쪽 마당 사진입니다."
+    },
+    {
       "id": "live-west-83tower-sunset",
       "src": "assets/photos/43-live-west-83tower-sunset.jpg",
       "alt": "노을빛으로 물든 하늘 아래 대구 도심 스카이라인과 왼쪽 끝의 83타워, 멀리 겹겹의 산 능선",
