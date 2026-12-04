@@ -10,6 +10,20 @@
   ],
   "items": [
     {
+      "id": "live-xi-santa-hat",
+      "src": "assets/photos/46-live-xi-santa-hat.jpg",
+      "alt": "어두운 석재 벽면에 후광 조명이 켜진 검은 Xi 로고, 오른쪽 i 위에 얹힌 빨간 산타 모자",
+      "label": "Xi 사인 위에 앉은 산타 모자",
+      "desc": "짙은 석재 벽면의 Xi 로고에 후광이 켜지고, 이름 끝에 빨간 산타 모자가 조용히 얹혀 있습니다. 단지의 첫 연말을 알리는 작은 장식입니다.",
+      "tags": [
+        "live"
+      ],
+      "credit": "입주민 직접 촬영",
+      "date": "2026-12-04",
+      "position": "50% 50%",
+      "source_note": "입주민이 2026년 12월 4일 직접 촬영한 단지 안 Xi 사인과 산타 모자 사진입니다."
+    },
+    {
       "id": "live-xi-sign-winter",
       "src": "assets/photos/44-live-xi-sign-winter.jpg",
       "alt": "짙은 차콜 세로 루버 벽면에 하얀 Xi와 범어자이 사인, 위로 뻗은 겨울 나뭇가지와 양옆의 고층 주동",
