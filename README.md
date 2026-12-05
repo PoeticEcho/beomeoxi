@@ -12,6 +12,8 @@
 beomeoxi/
 ├─ index.html            페이지 본문(모든 섹션의 마크업)
 ├─ archive.html          공식 홈페이지(xi.co.kr/dgb · m.xi.co.kr) 전수 아카이브 뷰
+├─ robots.txt            검색로봇 안내 (전체 허용 + sitemap 위치)
+├─ sitemap.xml           검색엔진 제출용 URL 목록 (자동 생성, 직접 수정 금지)
 ├─ css/style.css         디자인 토큰과 전체 스타일
 ├─ js/app.js             내비게이션, 카운트업, 기사 모달, 갤러리/평면도 탭, 라이트박스
 ├─ js/archive.js         아카이브 렌더러 (목차·탭·라이트박스·영상 파사드)
@@ -78,7 +80,7 @@ GS건설 자이 공식 분양 홈페이지(**https://xi.co.kr/dgb**)와 자이 �
 - `body` 블록 타입은 `lead` / `p` / `h` / `quote` 네 가지입니다.
 - `sources`는 기사 끝 "근거 자료" 목록으로 출력됩니다. **확인된 사실과 추정을 섞지 말고, 추정은 문장에서 완화해 쓰세요.**
 - JSON 문법(쉼표, 따옴표)만 지키면 됩니다. 오류가 있으면 페이지에 안내 문구가 뜨고 나머지 섹션은 정상 동작합니다.
-- **기사를 추가했으면 공유 페이지도 다시 만드세요.** 저장소 루트에서 `python3 scripts/build_articles.py`를 실행하면 `articles/{id}/index.html`이 기사마다 새로 생성되고, 목록에서 빠진 기사의 옛 페이지는 지워집니다. 생성된 파일도 함께 커밋해야 합니다.
+- **기사를 추가했으면 공유 페이지도 다시 만드세요.** 저장소 루트에서 `python3 scripts/build_articles.py`를 실행하면 `articles/{id}/index.html`이 기사마다 새로 생성되고, 목록에서 빠진 기사의 옛 페이지는 지워집니다. 같은 실행에서 메인·아카이브·기사 전체를 담은 `sitemap.xml`도 다시 써집니다. 생성된 파일도 함께 커밋해야 합니다.
 
 ## 기사별 공유 URL (`articles/{id}/`)
 
