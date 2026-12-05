@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beomeoxi.vercel.app/sitemap.xml

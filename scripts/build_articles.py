@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """기사별 공유 페이지 생성기.
 
-`data/articles.json`을 읽어 기사마다 `articles/{id}/index.html`을 만듭니다.
+`data/articles.json`을 읽어 기사마다 `articles/{id}/index.html`을 만들고,
+메인·아카이브·기사 전체를 담은 `sitemap.xml`도 함께 갱신합니다.
 - 카카오톡·SNS 크롤러에게는 그 기사 전용 OG 메타태그(제목·요약·사진)를 보여 주고,
 - 사람이 열면 메인 페이지 `../../?article={id}`로 넘겨 해당 기사 모달을 바로 띄웁니다.
 
@@ -26,6 +27,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent          # 저장소 루트
 DATA = ROOT / "data" / "articles.json"
 OUT_DIR = ROOT / "articles"
+SITEMAP = ROOT / "sitemap.xml"
 
 # OG 이미지는 어느 도메인에서 보든 확실히 로드되도록 운영 사이트의 절대 URL을 씁니다.
 SITE_BASE = "https://beomeoxi.vercel.app/"
@@ -79,7 +81,7 @@ PAGE = """<!DOCTYPE html>
 <title>{title} | 주간 범어자이</title>
 <meta name="description" content="{description}" />
 <meta name="theme-color" content="#0d4f3c" />
-<meta name="robots" content="index,follow" />
+<meta name="robots" content="index, follow" />
 <link rel="canonical" href="{canonical}" />
 
 <meta property="og:type" content="article" />
@@ -198,6 +200,36 @@ def build_page(article: dict, all_ids: set[str]) -> tuple[str, Path]:
     return page, OUT_DIR / aid / "index.html"
 
 
+def build_sitemap(articles: list[dict]) -> Path:
+    """검색엔진용 sitemap.xml을 생성합니다 (메인 · 아카이브 · 기사 전체)."""
+    dates = [str(a.get("date") or "") for a in articles]
+    latest = max((d for d in dates if re.match(r"^\d{4}-\d{2}-\d{2}$", d)), default="")
+
+    def url_block(loc: str, lastmod: str, changefreq: str, priority: str) -> str:
+        lines = ["  <url>", f"    <loc>{esc(loc)}</loc>"]
+        if lastmod:
+            lines.append(f"    <lastmod>{esc(lastmod)}</lastmod>")
+        lines.append(f"    <changefreq>{changefreq}</changefreq>")
+        lines.append(f"    <priority>{priority}</priority>")
+        lines.append("  </url>")
+        return "\n".join(lines)
+
+    blocks = [
+        url_block(SITE_BASE, latest, "weekly", "1.0"),
+        url_block(SITE_BASE + "archive.html", "", "monthly", "0.8"),
+    ]
+    for article in articles:
+        aid = str(article.get("id") or "").strip()
+        blocks.append(url_block(f"{SITE_BASE}articles/{aid}/", str(article.get("date") or ""), "monthly", "0.7"))
+
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+           + "\n".join(blocks)
+           + "\n</urlset>\n")
+    SITEMAP.write_text(xml, encoding="utf-8")
+    return SITEMAP
+
+
 def main() -> int:
     if not DATA.exists():
         print(f"[build_articles] 데이터 파일이 없습니다: {DATA}", file=sys.stderr)
@@ -237,6 +269,8 @@ def main() -> int:
         print(f"  ✓ {rel}")
     if removed:
         print(f"  – 삭제(기사 목록에 없음): {', '.join(removed)}")
+    sitemap = build_sitemap(articles)
+    print(f"  ✓ {sitemap.relative_to(ROOT.parent)} ({len(articles) + 2} URL)")
     print(f"[build_articles] 기사 {len(written)}편 → {OUT_DIR.relative_to(ROOT.parent)}/")
     return 0
 
