@@ -283,6 +283,9 @@
       shotImg.src = articleImage(article);
       shotImg.alt = articleAlt(article);
       shotImg.style.objectPosition = article.imagePosition || '50% 50%';
+      // 지도처럼 잘라내면 뜻이 흐려지는 그림은 imageFit:"contain"으로 꽉 채우지 않고 그대로 보여줍니다.
+      shotImg.style.objectFit = article.imageFit === 'contain' ? 'contain' : '';
+      shot.dataset.fit = article.imageFit === 'contain' ? 'contain' : '';
       shot.dataset.zoom = articleImage(article);
       shot.dataset.cap = [articleCaption(article), '범어자이'].filter(Boolean).join(' · ');
       shot.setAttribute('aria-label', (articleAlt(article)) + ' 크게 보기');
@@ -296,6 +299,30 @@
     body.innerHTML = '';
     (article.body || []).forEach(function (block) {
       var type = block.type || 'p';
+
+      // 본문 중간 사진 — {"type":"image","src":…,"caption":…,"alt":…}
+      if (type === 'image' && block.src) {
+        var cap = block.caption || '';
+        var alt = block.alt || cap || articleAlt(article);
+        var fig = el('figure', 'article__inline');
+        var shot = el('button', 'article__inline-photo');
+        shot.type = 'button';
+        shot.dataset.zoom = block.src;
+        shot.dataset.cap = cap;
+        shot.setAttribute('aria-label', alt + ' 크게 보기');
+        var pic = document.createElement('img');
+        pic.src = block.src;
+        pic.alt = alt;
+        pic.loading = 'lazy';
+        pic.decoding = 'async';
+        shot.appendChild(el('span', 'zoomable__hint', '크게 보기'));
+        shot.insertBefore(pic, shot.firstChild);
+        fig.appendChild(shot);
+        if (cap) fig.appendChild(el('figcaption', null, cap));
+        body.appendChild(fig);
+        return;
+      }
+
       var node = document.createElement(type === 'h' ? 'h3' : 'p');
       if (type === 'lead') node.className = 'lead';
       if (type === 'quote') node.className = 'quote';

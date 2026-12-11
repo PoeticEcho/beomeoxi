@@ -1008,8 +1008,20 @@ a.doc{text-decoration:none;color:inherit;cursor:pointer}
   transition:transform .9s var(--ease);
 }
 .article__photo:hover img{transform:scale(1.02)}
+.article__photo[data-fit="contain"]{background:var(--paper)}
 .article__photo:hover .zoomable__hint,.article__photo:focus-visible .zoomable__hint{opacity:1;transform:none}
 .article__figure figcaption{margin-top:11px;font-size:11.5px;color:var(--muted);line-height:1.7}
+
+/* 본문 중간 사진 — 지도·조감도 등 */
+.article__body .article__inline{margin:30px 0 4px}
+.article__inline-photo{
+  position:relative;display:block;width:100%;padding:0;border:0;
+  background:var(--forest-dark);cursor:zoom-in;overflow:hidden;
+}
+.article__inline-photo img{display:block;width:100%;height:auto;transition:transform .9s var(--ease)}
+.article__inline-photo:hover img{transform:scale(1.015)}
+.article__inline-photo:hover .zoomable__hint,.article__inline-photo:focus-visible .zoomable__hint{opacity:1;transform:none}
+.article__body .article__inline figcaption{margin-top:11px;font-size:11.5px;line-height:1.75;color:var(--muted)}
 
 /* ============================ lightbox ============================ */
 .lightbox{

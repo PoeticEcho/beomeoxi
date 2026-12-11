@@ -161,6 +161,14 @@ PAGE = """<!DOCTYPE html>
   figure img {{ display:block; width:100%; height:auto; background:#062a20; }}
   figcaption {{ margin-top:10px; font-size:11.5px; line-height:1.7; color:var(--muted); }}
   .excerpt {{ margin:22px 0 0; font-size:15px; line-height:1.9; color:var(--ink-2); }}
+  .body h3 {{ margin:30px 0 0; font-family:"Noto Serif KR",Georgia,serif; font-size:18px; font-weight:600; letter-spacing:-.02em; color:var(--ink); }}
+  .body p {{ margin:16px 0 0; font-size:14.5px; line-height:1.95; color:var(--ink-2); }}
+  .body .lead {{ margin-top:22px; padding-left:14px; border-left:2px solid var(--forest); color:var(--ink); font-size:16.5px; line-height:1.75; }}
+  .body blockquote {{ margin:26px 0; padding:18px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+                     font-size:16px; line-height:1.75; color:var(--ink); text-align:center; }}
+  .body figure {{ margin:26px 0 0; }}
+  .body figure img {{ display:block; width:100%; height:auto; background:#062a20; }}
+  .body figure figcaption {{ margin-top:10px; font-size:11.5px; color:var(--muted); line-height:1.7; }}
   .cta {{ display:inline-flex; align-items:center; gap:10px; margin-top:28px; padding:13px 22px;
          background:linear-gradient(150deg,#13705a,#0d4f3c); color:var(--cream); text-decoration:none;
          font-size:13px; letter-spacing:.04em; font-weight:600; }}
@@ -179,6 +187,7 @@ PAGE = """<!DOCTYPE html>
     <figcaption>{image_caption}</figcaption>
   </figure>
   <p class="excerpt">{description}</p>
+{body_html}
   <a class="cta" href="../../?article={id_encoded}">범어자이 페이지에서 기사 열기 →</a>
   <p class="note">잠시 후 범어자이 홈페이지의 이 기사로 자동 이동합니다.<br />
     이동하지 않으면 위 버튼을 눌러 주세요. 기사 주소를 공유하면 이 미리보기가 그대로 전달됩니다.</p>
@@ -186,6 +195,37 @@ PAGE = """<!DOCTYPE html>
 </body>
 </html>
 """
+
+
+def body_html(article: dict) -> str:
+    """기사 본문 블록을 정적 HTML로. 자바스크립트·리다이렉트 없이 읽는 크롤러도 본문과 중간 사진을 보게 합니다."""
+    parts: list[str] = []
+    for block in article.get("body") or []:
+        if not isinstance(block, dict):
+            continue
+        kind = block.get("type") or "p"
+        if kind == "image" and block.get("src"):
+            src = one_line(block.get("src"))
+            local = src if re.match(r"^https?://", src) else "../../" + quote(src.lstrip("./"))
+            alt = one_line(block.get("alt") or block.get("caption") or "")
+            cap = one_line(block.get("caption") or "")
+            cap_html = f"\n    <figcaption>{esc(cap)}</figcaption>" if cap else ""
+            parts.append(f'  <figure>\n    <img src="{esc(local)}" alt="{esc(alt)}" loading="lazy" />{cap_html}\n  </figure>')
+            continue
+        text = one_line(block.get("text") or "")
+        if not text:
+            continue
+        if kind == "h":
+            parts.append(f"  <h3>{esc(text)}</h3>")
+        elif kind == "lead":
+            parts.append(f'  <p class="lead">{esc(text)}</p>')
+        elif kind == "quote":
+            parts.append(f"  <blockquote>{esc(text)}</blockquote>")
+        else:
+            parts.append(f"  <p>{esc(text)}</p>")
+    if not parts:
+        return ""
+    return '  <div class="body">\n' + "\n".join(parts) + "\n  </div>"
 
 
 def build_page(article: dict, all_ids: set[str]) -> tuple[str, Path]:
@@ -233,6 +273,7 @@ def build_page(article: dict, all_ids: set[str]) -> tuple[str, Path]:
         source_text=esc(source_text),
         id=esc(aid),
         id_encoded=esc(quote(aid, safe="")),
+        body_html=body_html(article),
     )
     return page, OUT_DIR / aid / "index.html"
 
