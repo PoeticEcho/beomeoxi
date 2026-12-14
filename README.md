@@ -91,12 +91,19 @@ GS건설 자이 공식 분양 홈페이지(**https://xi.co.kr/dgb**)와 자이 �
 
 이 주소는 그 기사의 `<title>`·`og:title`·`og:description`·`og:image`(기사 사진 절대 URL)·`twitter:*`를 가진 정적 HTML이라, 링크를 붙여 넣으면 **그 기사의 제목·요약·사진이 미리보기로 뜹니다.** 사람이 열면 곧바로 `../../#article={id}`로 넘어가 메인 페이지의 해당 기사 모달이 바로 열립니다(자바스크립트가 없으면 `<meta http-equiv="refresh">` 폴백).
 
-`?article={id}` 주소는 루트 `index.html`이 아니라 그 기사 페이지로 응답해야 카카오톡 등에서도 기사 OG가 잡힙니다. 그 역할은 루트 `vercel.json`의 rewrite가 합니다.
+`?article={id}` 주소는 루트 `index.html`이 아니라 그 기사 페이지로 응답해야 카카오톡 등에서도 기사 OG가 잡힙니다. 그 역할은 루트 `vercel.json`이 합니다.
 
 ```json
-{ "source": "/", "has": [{ "type": "query", "key": "article", "value": "(?<id>[A-Za-z0-9._-]+)" }],
-  "destination": "/articles/:id/index.html" }
+{
+  "routes": [
+    { "src": "^/$", "has": [{ "type": "query", "key": "article", "value": "(?<id>[A-Za-z0-9._-]+)" }],
+      "dest": "/articles/$id/index.html" },
+    { "handle": "filesystem" }
+  ]
+}
 ```
+
+`rewrites`(`source`/`destination`)로는 동작하지 않았습니다 — `/`가 실제 파일 `index.html`이라 Vercel이 rewrite보다 filesystem을 먼저 봅니다. 그래서 filesystem 처리 앞에 규칙을 두는 `routes`로 같은 일을 합니다(stage에서 확인).
 
 그래서 기사 페이지가 사람을 다시 `?article={id}`로 넘기면 무한 리다이렉트가 됩니다. `articles/{id}/index.html`의 이동 경로(meta refresh·`location.replace`·CTA 버튼)는 반드시 `#article={id}` 해시이며, `build_articles.py`가 그렇게 생성합니다. 로컬에서 rewrite까지 흉내 내 검증할 때는 `python3 scripts/local_server.py`를 씁니다.
 
