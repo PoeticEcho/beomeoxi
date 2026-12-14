@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
+      "src": "^/$",
       "has": [
         {
           "type": "query",
@@ -10,7 +10,10 @@
           "value": "(?<id>[A-Za-z0-9._-]+)"
         }
       ],
-      "destination": "/articles/:id/index.html"
+      "dest": "/articles/$id/index.html"
+    },
+    {
+      "handle": "filesystem"
     }
   ]
 }
