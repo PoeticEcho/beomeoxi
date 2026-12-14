@@ -10,6 +10,35 @@
   ],
   "items": [
     {
+      "id": "live-winter-beomeo-sun",
+      "src": "assets/photos/52-live-winter-beomeo.jpg",
+      "alt": "맑은 겨울 하늘 아래 상록수 잎과 마른 나뭇가지 사이로 104동 등 범어자이 단지가 크림빛으로 보이는 모습",
+      "label": "겨울 볕을 받은 범어자이",
+      "desc": "잎을 떨군 나뭇가지 사이로 비스듬히 내려온 겨울 볕이 흰 외벽을 크림빛으로 물들입니다. 104동을 비롯한 동들이 가지가 만든 틀 안에 들어옵니다.",
+      "tags": [
+        "live"
+      ],
+      "credit": "입주민 직접 촬영",
+      "date": "2026-12-14",
+      "position": "50% 42%",
+      "source_note": "입주민이 2026년 12월 겨울 주말에 직접 촬영한 단지 전경입니다."
+    },
+    {
+      "id": "live-yasigol-winter-steps",
+      "src": "assets/photos/53-yasigol-winter-steps.jpg",
+      "alt": "야시골공원 안내판 옆 나무 계단 위로 겨울 나뭇가지 사이로 햇살이 내리쬐는 모습",
+      "label": "겨울 야시골공원, 계단 위로 쏟아지는 볕",
+      "desc": "야시골공원 들머리 안내판 옆 나무 계단. 잎을 떨군 가지 사이로 겨울 햇살이 내려와 계단 한 칸 한 칸을 밝힙니다.",
+      "tags": [
+        "live",
+        "forest"
+      ],
+      "credit": "입주민 직접 촬영",
+      "date": "2026-12-14",
+      "position": "50% 45%",
+      "source_note": "입주민이 2026년 12월 겨울 주말에 야시골공원에서 직접 촬영했습니다."
+    },
+    {
       "id": "live-xi-santa-hat",
       "src": "assets/photos/46-live-xi-santa-hat.jpg",
       "alt": "어두운 석재 벽면에 후광 조명이 켜진 검은 XI 로고, 오른쪽 I 위에 얹힌 빨간 산타 모자",
