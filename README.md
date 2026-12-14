@@ -87,8 +87,18 @@ GS건설 자이 공식 분양 홈페이지(**https://xi.co.kr/dgb**)와 자이 �
 기사 하나를 카카오톡·SNS로 보낼 때는 메인 주소 대신 그 기사의 공유 주소를 씁니다.
 
 - Vercel — `https://beomeoxi.vercel.app/articles/{id}/`
+- 주소창 복사본 — `https://beomeoxi.vercel.app/?article={id}` (기사 모달을 열면 주소창이 이 꼴이 됩니다)
 
-이 주소는 그 기사의 `<title>`·`og:title`·`og:description`·`og:image`(기사 사진 절대 URL)·`twitter:*`를 가진 정적 HTML이라, 링크를 붙여 넣으면 **그 기사의 제목·요약·사진이 미리보기로 뜹니다.** 사람이 열면 곧바로 `../../?article={id}`로 넘어가 메인 페이지의 해당 기사 모달이 바로 열립니다(자바스크립트가 없으면 `<meta http-equiv="refresh">` 폴백).
+이 주소는 그 기사의 `<title>`·`og:title`·`og:description`·`og:image`(기사 사진 절대 URL)·`twitter:*`를 가진 정적 HTML이라, 링크를 붙여 넣으면 **그 기사의 제목·요약·사진이 미리보기로 뜹니다.** 사람이 열면 곧바로 `../../#article={id}`로 넘어가 메인 페이지의 해당 기사 모달이 바로 열립니다(자바스크립트가 없으면 `<meta http-equiv="refresh">` 폴백).
+
+`?article={id}` 주소는 루트 `index.html`이 아니라 그 기사 페이지로 응답해야 카카오톡 등에서도 기사 OG가 잡힙니다. 그 역할은 루트 `vercel.json`의 rewrite가 합니다.
+
+```json
+{ "source": "/", "has": [{ "type": "query", "key": "article", "value": "(?<id>[A-Za-z0-9._-]+)" }],
+  "destination": "/articles/:id/index.html" }
+```
+
+그래서 기사 페이지가 사람을 다시 `?article={id}`로 넘기면 무한 리다이렉트가 됩니다. `articles/{id}/index.html`의 이동 경로(meta refresh·`location.replace`·CTA 버튼)는 반드시 `#article={id}` 해시이며, `build_articles.py`가 그렇게 생성합니다. 로컬에서 rewrite까지 흉내 내 검증할 때는 `python3 scripts/local_server.py`를 씁니다.
 
 메인 페이지에서는 기사를 열면 주소창이 `?article={id}`로 바뀌고, 닫으면 원래 주소로 돌아옵니다. 기사 모달 하단의 **「공유 링크 복사」** 를 누르면 지금 보고 있는 도메인 기준 공유 주소가 클립보드에 복사되고(`navigator.share`가 있는 모바일에서는 「공유하기」 버튼도 함께 나옵니다) "링크가 복사되었습니다" 안내가 뜹니다. `#article={id}` 해시로 들어와도 같은 기사가 열립니다.
 

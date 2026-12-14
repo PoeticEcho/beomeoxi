@@ -4,7 +4,11 @@
 `data/articles.json`을 읽어 기사마다 `articles/{id}/index.html`을 만들고,
 메인·아카이브·기사 전체를 담은 `sitemap.xml`도 함께 갱신합니다.
 - 카카오톡·SNS 크롤러에게는 그 기사 전용 OG 메타태그(제목·요약·사진)를 보여 주고,
-- 사람이 열면 메인 페이지 `../../?article={id}`로 넘겨 해당 기사 모달을 바로 띄웁니다.
+- 사람이 열면 메인 페이지 `../../#article={id}`로 넘겨 해당 기사 모달을 바로 띄웁니다.
+
+`?article={id}` 주소(주소창 복사본)는 `vercel.json`의 rewrite가 이 기사별 정적 HTML로
+그대로 내려 주므로, 어떤 크롤러든 기사 OG를 받습니다. 이때 페이지가 다시 `?article=`로
+넘기면 무한 리다이렉트가 되므로 사람에게는 반드시 `#article=` 해시로 넘깁니다.
 
 사용법 (저장소 어디서든 실행 가능):
     python3 beomeo-xi/scripts/build_articles.py
@@ -136,14 +140,14 @@ PAGE = """<!DOCTYPE html>
 
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
 <!-- 크롤러·자바스크립트 없는 환경용 폴백: 본문을 그대로 두고 바로 넘깁니다. -->
-<meta http-equiv="refresh" content="0; url=../../?article={id_encoded}" />
+<meta http-equiv="refresh" content="0; url=../../#article={id_encoded}" />
 <script>
   (function () {{
     var id = "{id}";
     var path = location.pathname.replace(/index\\.html?$/i, "");
     if (path.charAt(path.length - 1) !== "/") path += "/";        // articles/{id} 도 허용
     path = path.replace(/articles\\/[^/]+\\/$/, "");               // …/ 까지 거슬러 올라감
-    location.replace(path + "?article=" + encodeURIComponent(id));
+    location.replace(path + "#article=" + encodeURIComponent(id));
   }})();
 </script>
 <style>
@@ -188,7 +192,7 @@ PAGE = """<!DOCTYPE html>
   </figure>
   <p class="excerpt">{description}</p>
 {body_html}
-  <a class="cta" href="../../?article={id_encoded}">범어자이 페이지에서 기사 열기 →</a>
+  <a class="cta" href="../../#article={id_encoded}">범어자이 페이지에서 기사 열기 →</a>
   <p class="note">잠시 후 범어자이 홈페이지의 이 기사로 자동 이동합니다.<br />
     이동하지 않으면 위 버튼을 눌러 주세요. 기사 주소를 공유하면 이 미리보기가 그대로 전달됩니다.</p>
 </main>
