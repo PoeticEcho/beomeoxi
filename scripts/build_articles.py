@@ -166,7 +166,7 @@ PAGE = """<!DOCTYPE html>
   figcaption {{ margin-top:10px; font-size:11.5px; line-height:1.7; color:var(--muted); }}
   .excerpt {{ margin:22px 0 0; font-size:15px; line-height:1.9; color:var(--ink-2); }}
   .body h3 {{ margin:30px 0 0; font-family:"Noto Serif KR",Georgia,serif; font-size:18px; font-weight:600; letter-spacing:-.02em; color:var(--ink); }}
-  .body p {{ margin:16px 0 0; font-size:14.5px; line-height:1.95; color:var(--ink-2); }}
+  .body p {{ margin:16px 0 0; font-size:14.5px; line-height:1.95; color:var(--ink-2); white-space:pre-line; }}
   .body .lead {{ margin-top:22px; padding-left:14px; border-left:2px solid var(--forest); color:var(--ink); font-size:16.5px; line-height:1.75; }}
   .body blockquote {{ margin:26px 0; padding:18px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
                      font-size:16px; line-height:1.75; color:var(--ink); text-align:center; }}
@@ -216,12 +216,17 @@ def body_html(article: dict) -> str:
             cap_html = f"\n    <figcaption>{esc(cap)}</figcaption>" if cap else ""
             parts.append(f'  <figure>\n    <img src="{esc(local)}" alt="{esc(alt)}" loading="lazy" />{cap_html}\n  </figure>')
             continue
-        text = one_line(block.get("text") or "")
+        raw_text = str(block.get("text") or "")
+        if kind == "h":
+            text = one_line(raw_text)
+            if text:
+                parts.append(f"  <h3>{esc(text)}</h3>")
+            continue
+        # 연·행 사이 줄바꿈(\n)은 살립니다 — 페이지 CSS white-space:pre-line과 함께 동작합니다.
+        text = "\n".join(one_line(line) for line in raw_text.splitlines() if line.strip())
         if not text:
             continue
-        if kind == "h":
-            parts.append(f"  <h3>{esc(text)}</h3>")
-        elif kind == "lead":
+        if kind == "lead":
             parts.append(f'  <p class="lead">{esc(text)}</p>')
         elif kind == "quote":
             parts.append(f"  <blockquote>{esc(text)}</blockquote>")

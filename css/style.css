@@ -970,7 +970,7 @@ a.doc{text-decoration:none;color:inherit;cursor:pointer}
 }
 .article__sub{font-size:14.5px;color:var(--ink-2);line-height:1.7}
 .article__body{margin-top:6px}
-.article__body p{margin-top:18px;font-size:15px;line-height:1.95;color:var(--ink-2)}
+.article__body p{margin-top:18px;font-size:15px;line-height:1.95;color:var(--ink-2);white-space:pre-line}
 .article__body .lead{
   font-family:var(--serif);font-size:18px;line-height:1.65;color:var(--ink);
   border-left:2px solid var(--forest);padding-left:16px;margin-top:24px;
