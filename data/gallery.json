@@ -10,6 +10,22 @@
   ],
   "items": [
     {
+      "id": "live-yasigol-first-snow",
+      "src": "assets/photos/54-yasigol-first-snow.jpg",
+      "alt": "검은 밤하늘 아래 눈이 소복이 내려앉은 야시골공원 숲과 노란 가로등 불빛, 왼쪽 골목 주택가와 먼 아파트 불빛이 이어지는 첫눈 야경",
+      "label": "야시골공원 첫눈 야경 (동향 뷰)",
+      "desc": "동향 창가에서 내려다본 12월 20일 밤. 소나무마다 눈이 소복이 앉고, 그 아래로 골목 가로등 불빛이 노랗게 번집니다. 왼쪽 주택가와 먼 아파트 불빛 너머로 대구 첫눈의 밤이 이어집니다.",
+      "tags": [
+        "live",
+        "night",
+        "forest"
+      ],
+      "credit": "주민 제공 사진",
+      "date": "2026-12-20",
+      "position": "50% 50%",
+      "source_note": "주민이 2026년 12월 20일 밤 대구 첫눈에 범어자이 동향 창가에서 내려다보며 촬영한 야시골공원 야경 사진입니다."
+    },
+    {
       "id": "live-winter-beomeo-sun",
       "src": "assets/photos/52-live-winter-beomeo.jpg",
       "alt": "맑은 겨울 하늘 아래 상록수 잎과 마른 나뭇가지 사이로 104동 등 범어자이 단지가 크림빛으로 보이는 모습",
