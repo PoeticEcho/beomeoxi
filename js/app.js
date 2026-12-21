@@ -338,7 +338,7 @@
       article.sources.forEach(function (s) { ul.appendChild(el('li', null, s)); });
       srcBox.appendChild(ul);
     }
-    $('#article-source').textContent = article.source || '범어자이 홍보자료';
+    $('#article-source').textContent = article.source || '범어자이 단지 기록';
 
     // 이 기사만의 공유 주소와 주소창 상태를 맞춥니다.
     writeArticleUrl(article.id);
